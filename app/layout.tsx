@@ -7,6 +7,7 @@ import { MouseCursor } from '@/components/mouse-cursor';
 import { Toaster } from '@/components/ui/sonner';
 import { ReduxProvider } from '@/components/redux-provider';
 import { Footer } from '@/components/footer';
+import { AnimeAssistant } from '@/components/anime-assistant';
 
 const orbitron = Orbitron({ subsets: ['latin'] });
 
@@ -34,6 +35,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <AnimeAssistant />
             <Toaster />
           </ReduxProvider>
         </ThemeProvider>

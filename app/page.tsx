@@ -5,6 +5,7 @@ import { AnimeCarousel } from "@/components/anime-carousel";
 import { AnimeGrid } from "@/components/anime-grid";
 import { Recommendations } from "@/components/recommendations";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { GENRE_IDS } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { PlayCircle } from "lucide-react";
@@ -37,6 +38,7 @@ const categories = [
 
 export default function Home() {
   const dispatch = useAppDispatch();
+  const router = useRouter();
   
   // Redux selectors
   const { data: topAnime, loading: topLoading, error: topError } = useTopAnime();
@@ -77,6 +79,12 @@ export default function Home() {
   }, [topError, seasonalError]);
 
   const featuredAnime = topAnime[0];
+
+  const handleWatchNow = () => {
+    if (featuredAnime?.mal_id) {
+      router.push(`/anime/${featuredAnime.mal_id}`);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-secondary">
@@ -152,7 +160,11 @@ export default function Home() {
                       <p className="text-lg mb-6 text-muted-foreground">
                         {featuredAnime.synopsis?.slice(0, 200)}...
                       </p>
-                      <Button size="lg" className="group">
+                      <Button 
+                        size="lg" 
+                        className="group"
+                        onClick={handleWatchNow}
+                      >
                         <PlayCircle className="mr-2 h-5 w-5 transition-transform group-hover:scale-125" />
                         Watch Now
                       </Button>
