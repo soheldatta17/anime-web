@@ -43,7 +43,7 @@ export default function Home() {
   // Redux selectors
   const { data: topAnime, loading: topLoading, error: topError } = useTopAnime();
   const { data: seasonalAnime, loading: seasonalLoading, error: seasonalError } = useSeasonalAnime();
-  const { data: searchResults, isSearching } = useSearchResults();
+  const { data: searchResults, isSearching, query: searchQuery } = useSearchResults();
 
   // Intersection observers for lazy loading
   const { ref: trendingRef, inView: trendingInView } = useInView({
@@ -89,7 +89,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-secondary">
       <AnimatePresence mode="wait">
-        {isSearching || searchResults.length > 0 ? (
+        {(isSearching || (searchQuery && searchQuery.trim() && searchResults.length > 0)) ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -99,7 +99,7 @@ export default function Home() {
             <div className="flex items-center justify-between mb-8">
               <Sparkles>
                 <h2 className="text-3xl font-bold">
-                  {isSearching ? 'Searching...' : `Search Results (${searchResults.length})`}
+                  {isSearching ? 'Searching...' : searchQuery ? `Search Results for "${searchQuery}" (${searchResults.length})` : 'Search Results'}
                 </h2>
               </Sparkles>
             </div>

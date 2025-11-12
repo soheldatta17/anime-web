@@ -48,8 +48,7 @@ export function Navbar() {
         dispatch(setIsSearching(true));
         dispatch(setSearchQuery(searchQuery));
         await dispatch(searchAnimeThunk(searchQuery)).unwrap();
-        // Navigate to browse page to show results instead of redirecting to home
-        router.push('/browse');
+        // Don't automatically navigate - let results show on current page
       } catch (error) {
         toast.error("Failed to search anime");
       } finally {
@@ -79,7 +78,7 @@ export function Navbar() {
       dispatch(setSearchQuery(searchQuery));
       await dispatch(searchAnimeThunk(searchQuery)).unwrap();
       setIsOpen(false);
-      // Navigate to browse page to show results
+      // Only navigate to browse page on manual search (Enter or button click)
       router.push('/browse');
     } catch (error) {
       toast.error("Failed to search anime");
@@ -92,9 +91,12 @@ export function Navbar() {
     setSearchQueryLocal('');
     dispatch(setSearchQuery(''));
     dispatch(setIsSearching(false));
+    dispatch(clearSearchResults());
     if (searchTimeoutRef.current) {
       clearTimeout(searchTimeoutRef.current);
     }
+    // Navigate back to homepage when search is cleared
+    router.push('/');
   };
 
   const navItems = [
@@ -132,11 +134,11 @@ export function Navbar() {
                       <X className="h-5 w-5" />
                     </Button>
                   </div>
-                                    <form onSubmit={handleSearch} className="mb-4">
+                  <form onSubmit={handleSearch} className="mb-4">
                     <div className="relative">
                       <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
-                        type="search"
+                        type="text"
                         placeholder="Search anime..."
                         className="pl-10 pr-10 w-full"
                         value={searchQuery}
@@ -215,9 +217,9 @@ export function Navbar() {
             <form onSubmit={handleSearch} className="relative hidden lg:block">
               <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                type="search"
+                type="text"
                 placeholder="Search anime..."
-                className="pl-10 w-[200px] focus:w-[300px] transition-all pr-8"
+                className="pl-10 w-[200px] focus:w-[300px] transition-all pr-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQueryLocal(e.target.value)}
               />
